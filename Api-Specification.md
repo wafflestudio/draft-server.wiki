@@ -9,14 +9,14 @@
 | Region | `name="TEST_REGION"`                                                                                                                      |
 - User Api Controller
     - User story(Scenario)
-        - 새로운 사용자 : /api/v1/user/signup/ (회원가입) -> /auth/ (가입 후 로그인) -> /api/v1/user/me/ (서비스 사용)
-        - 기존 사용자 : /auth/ (로그인) -> /api/v1/user/me/ (서비스 사용)
+        - 새로운 사용자 : /api/v1/user/signup/ (회원가입) -> /api/v1/user/signin/ (가입 후 로그인) -> /api/v1/user/me/ (서비스 사용)
+        - 기존 사용자 : /api/v1/user/signin/ (로그인) -> /api/v1/user/me/ (서비스 사용)
 
 
 | Method | URL             | Request                                                     | Response  | Description                                                                                                                                                                                                                                                                     |
 | ------ | --------------- | ----------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| POST   | /auth/           | `{grantType="OAUTH", accessToken, authProvider}`            | empty     | oAuth2를 통한 로그인 방식입니다. grantType은 OAUTH 명시하여야 합니다. authProvider는 KAKAO, FACEBOOK 등이 가능하지만 테스트환경에서는 TEST 를 사용해 주세요                                                                                                                     |
-| POST   | /auth/           | `{grantType=PASSWORD, email, password}`                     | `{User}`  | Email & password 매칭을 통한 로그인 방식입니다. grantType은 PASSWORD를 명시하여야 합니다.                                                                                                                                                                                       |
+| POST   | /api/v1/user/signin/           | `{grantType="OAUTH", accessToken, authProvider}`            | empty     | oAuth2를 통한 로그인 방식입니다. grantType은 OAUTH 명시하여야 합니다. authProvider는 KAKAO, FACEBOOK 등이 가능하지만 테스트환경에서는 TEST 를 사용해 주세요                                                                                                                     |
+| POST   | /api/v1/user/signin/           | `{grantType=PASSWORD, email, password}`                     | `{User}`  | Email & password 매칭을 통한 로그인 방식입니다. grantType은 PASSWORD를 명시하여야 합니다.                                                                                                                                                                                       |
 | GET    | /api/v1/user/me/     | empty                                                       | `{email}` | Authentication이 필요합니다. 로그인 중인 유저의 이메일을 보내줍니다.                                                                                                                                                                                                            |
 | POST   | /api/v1/user/signup/ | `{grantType="OAUTH", accessToken, authProvider, userName }` | `{User}`  | oAuth2를 통한 새 사용자 생성 endpoint입니다. grantType은 OAUTH를 명시하여야 합니다. authProvider는 KAKAO, FACEBOOK 등이 가능하지만 테스트환경에서는 TEST 를 사용해 주세요. 이때 생성되는 유저의 email은 accessToken + "@test.com" 입니다. 로그인 성공시 유저 정보를 반환합니다. |
 | POST   | /api/v1/user/signup/ | `{grantType="OAUTH", accessToken, authProvider, userName }` | `{User}`  | Email & password를 통한 새 사용자 생성 endpoint입니다. grantType은 PASSWORD를 명시하여야 합니다. 로그인 성공시 유저 정보를 반환합니다.                                                                                                                                          |
