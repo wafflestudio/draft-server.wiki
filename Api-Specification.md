@@ -7,8 +7,11 @@
 | User   | `username="OAUTH2_TESTUSER", email="authuser@test.com", region=1, role="TEST_API,ROLE_USER,USER"`                                         |
 | User   | `username="PASSWORD_TESTUSER", email="passworduser@test.com", password="testpassword"(encoded), region=1, role="TEST_API,ROLE_USER,USER"` |
 | Region | `name="TEST_REGION"`                                                                                                                      |
-
 - User Api Controller
+    - User story(Scenario)
+        - 새로운 사용자 : /api/v1/user/signup/ (회원가입) -> /auth/ (가입 후 로그인) -> /api/v1/user/me/ (서비스 사용)
+        - 기존 사용자 : /auth/ (로그인) -> /api/v1/user/me/ (서비스 사용)
+
 
 | Method | URL             | Request                                                     | Response  | Description                                                                                                                                                                                                                                                                     |
 | ------ | --------------- | ----------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
