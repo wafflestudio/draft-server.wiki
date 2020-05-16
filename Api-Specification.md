@@ -9,8 +9,8 @@
 | Region | `name="TEST_REGION"`                                                                                                                      |
 - User Api Controller
     - User story(Scenario)
-        - 새로운 사용자 : /api/v1/user/signup/ (회원가입) -> /api/v1/user/signin/ (가입 후 로그인) -> /api/v1/user/me/ (서비스 사용)
-        - 기존 사용자 : /api/v1/user/signin/ (로그인) -> /api/v1/user/me/ (서비스 사용)
+        - 새로운 사용자 : /api/v1/user/signup/ (회원가입) -> /api/v1/user/signin/ (가입 후 로그인, `Authentication` 발급) -> /api/v1/user/me/ (`Authentication`을 Headers에 포함해 서비스 사용)
+        - 기존 사용자 : /api/v1/user/signin/ (로그인, `Authentication` 발급) -> /api/v1/user/me/ (`Authentication`을 Headers에 포함해 서비스 사용)
 
 
 | Method | URL             | Request                                                     | Response  | Description                                                                                                                                                                                                                                                                     |
