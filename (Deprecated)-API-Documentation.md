@@ -1,4 +1,8 @@
-## Api Specification
+## API Documentation
+
+### This document has been deprecated. Instead, please refer to [here](https://draft-waffle.atlassian.net/wiki/spaces/DRAFTWAFFL/pages/33108/API+Documentation).
+
+* * *
 
 - Initial Data
 
